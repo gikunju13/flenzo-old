@@ -34,7 +34,7 @@ export function storagePublicUrl(path) {
   const filename = cleaned.split("/").filter(Boolean).pop();
   if (!filename) return "";
 
-  const storagePath = cleaned.startsWith(`${IMAGE_FOLDER}/`) ? cleaned : filename;
+  const storagePath = /^(products|stories)\//.test(cleaned) ? cleaned : filename;
   if (!supabase) return "";
   return supabase.storage.from(IMAGE_BUCKET).getPublicUrl(storagePath).data.publicUrl;
 }
