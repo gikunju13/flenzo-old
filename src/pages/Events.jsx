@@ -1,6 +1,59 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { supabase, supabaseConfigured } from "../lib/supabase.js";
+import { eventImageUrl } from "../admin/events/eventImages.js";
+
+const STATUS_LABELS = {
+  planned: "Planned",
+  confirmed: "Confirmed",
+  past: "Past",
+};
+
+function formatEventDate(value) {
+  if (!value) return "Date to be announced";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Date to be announced";
+  return date.toLocaleString("en-KE", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+}
 
 export default function Events() {
+  const [events, setEvents] = useState([]);
+  const [status, setStatus] = useState(supabaseConfigured ? "loading" : "error");
+  const [error, setError] = useState(
+    supabaseConfigured ? "" : "Events are temporarily unavailable."
+  );
+
+  useEffect(() => {
+    if (!supabaseConfigured) return undefined;
+    let cancelled = false;
+
+    async function loadEvents() {
+      setStatus("loading");
+      setError("");
+      const { data, error: queryError } = await supabase
+        .from("events")
+        .select("id, title, description, location, starts_at, status, image_url")
+        .eq("published", true)
+        .order("starts_at", { ascending: false, nullsFirst: false })
+        .order("created_at", { ascending: false });
+
+      if (cancelled) return;
+      if (queryError) {
+        console.error("Could not load events:", queryError);
+        setError("We couldn't load events right now. Please try again shortly.");
+        setStatus("error");
+        return;
+      }
+      setEvents(data || []);
+      setStatus("ready");
+    }
+
+    loadEvents();
+    return () => { cancelled = true; };
+  }, []);
+
   return (
     <div className="fl-page">
       <section className="fl-page-hero">
@@ -8,31 +61,49 @@ export default function Events() {
         <h1>MORE THAN<br />JUST A BRAND.</h1>
         <p>
           The best culture happens when people show up.
-          We're building spaces for movement, creativity and community
-          along Kenya's South Coast.
+          We&apos;re building spaces for movement, creativity and community
+          along Kenya&apos;s South Coast.
         </p>
       </section>
 
       <section className="fl-page-section">
-        <p className="eyebrow">WHAT BRINGS US TOGETHER</p>
-        <h2>MOVE. PLAY. CONNECT.</h2>
-        <div className="fl-page-grid">
-          <article>
-            <span>01</span>
-            <h3>SPORT & MOVEMENT</h3>
-            <p>Skateboarding, beach sports, martial arts and the freedom to move.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>CREATIVE CULTURE</h3>
-            <p>Music, art, photography and the people shaping coastal creativity.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>COMMUNITY & COAST</h3>
-            <p>Shared experiences and practical ways to care for the places we call home.</p>
-          </article>
-        </div>
+        <p className="eyebrow">EVENTS</p>
+        <h2>WHERE THE CULTURE MEETS.</h2>
+
+        {status === "loading" && <p role="status">Loading events...</p>}
+
+        {status === "error" && (
+          <p className="fl-page-empty" role="alert">{error}</p>
+        )}
+
+        {status === "ready" && events.length === 0 && (
+          <p className="fl-page-empty">No events announced yet. Check back soon.</p>
+        )}
+
+        {status === "ready" && events.length > 0 && (
+          <div className="fl-page-grid">
+            {events.map((event) => {
+              const image = eventImageUrl(event.image_url);
+              const statusLabel = STATUS_LABELS[event.status] || "Planned";
+              return (
+                <article key={event.id} className="fl-event-card">
+                  {image && (
+                    <img
+                      className="fl-event-image"
+                      src={image}
+                      alt={event.title || "Event"}
+                      loading="lazy"
+                    />
+                  )}
+                  <p className="eyebrow">{statusLabel}</p>
+                  <h3>{event.title}</h3>
+                  <p>{formatEventDate(event.starts_at)}{event.location ? ` · ${event.location}` : ""}</p>
+                  {event.description && <p>{event.description}</p>}
+                </article>
+              );
+            })}
+          </div>
+        )}
       </section>
 
       <section className="fl-page-cta">

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { supabase, supabaseConfigured } from "./lib/supabase.js";
 import ProductImagePicker from "./ProductImagePicker.jsx";
 import { uploadStoryImage, removeStoryImage } from "./lib/storyImages.js";
+import EventsManager from "./admin/events/EventsManager.jsx";
 import {
   DEFAULT_PHOTO_LIMIT,
   gallerySignature,
@@ -277,6 +278,7 @@ function AdminAppInner() {
   const [activeStudioSection, setActiveStudioSection] = useState("overview");
 
   const [showStories, setShowStories] = useState(false);
+  const [showEvents, setShowEvents] = useState(false);
   const [showHomepage, setShowHomepage] = useState(false);
   const [showCategories, setShowCategories] = useState(false);
   const [homepageSections, setHomepageSections] = useState([]);
@@ -402,6 +404,7 @@ function AdminAppInner() {
       setShowProducts(true);
       setShowCategories(false);
       setShowStories(false);
+      setShowEvents(false);
       setShowHomepage(false);
     }
 
@@ -1727,6 +1730,7 @@ function AdminAppInner() {
                 setShowCategories(false);
                 setShowProducts(false);
                 setShowStories(false);
+                setShowEvents(false);
                 setShowHomepage(false);
               }}><span aria-hidden="true">⌂</span> Overview</button>
               )}
@@ -1735,6 +1739,7 @@ function AdminAppInner() {
                 setShowCategories(false);
                 setShowProducts(true);
                 setShowStories(false);
+                setShowEvents(false);
                 setShowHomepage(false);
               }}><span aria-hidden="true">▦</span> Products</button>
               <button type="button" className={activeStudioSection === "categories" ? "is-active" : ""} onClick={() => {
@@ -1742,6 +1747,7 @@ function AdminAppInner() {
                 setShowProducts(false);
                 setShowCategories(true);
                 setShowStories(false);
+                setShowEvents(false);
                 setShowHomepage(false);
                 loadAdminCategories();
               }}><span aria-hidden="true">▧</span> Categories</button>
@@ -1751,9 +1757,20 @@ function AdminAppInner() {
                 setShowCategories(false);
                 setShowProducts(false);
                 setShowStories(true);
+                setShowEvents(false);
                 setShowHomepage(false);
                 loadAdminStories();
               }}><span aria-hidden="true">▤</span> Stories</button>
+              )}
+              {adminRole === "owner" && (
+                <button type="button" className={activeStudioSection === "events" ? "is-active" : ""} onClick={() => {
+                setActiveStudioSection("events");
+                setShowCategories(false);
+                setShowProducts(false);
+                setShowStories(false);
+                setShowEvents(true);
+                setShowHomepage(false);
+              }}><span aria-hidden="true">◆</span> Events</button>
               )}
               {adminRole === "owner" && (
               <button type="button" className={activeStudioSection === "homepage" ? "is-active" : ""} onClick={() => {
@@ -1761,6 +1778,7 @@ function AdminAppInner() {
                 setShowCategories(false);
                 setShowProducts(false);
                 setShowStories(false);
+                setShowEvents(false);
                 setShowHomepage(true);
                 loadAdminHomepage();
               }}><span aria-hidden="true">▧</span> Homepage</button>
@@ -1774,6 +1792,7 @@ function AdminAppInner() {
                     setShowCategories(false);
                     setShowProducts(false);
                     setShowStories(false);
+                    setShowEvents(false);
                     setShowHomepage(false);
                     loadNewsletterSubscribers();
                   }}
@@ -2331,6 +2350,10 @@ function AdminAppInner() {
                   {categoriesLoading ? "REFRESHING..." : "REFRESH CATEGORIES"}
                 </button>
               </section>
+            )}
+
+            {adminRole === "owner" && showEvents && (
+              <EventsManager onNotify={setFloatingNotification} />
             )}
 
             {adminRole === "owner" && showStories && (

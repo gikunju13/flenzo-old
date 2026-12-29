@@ -2390,3 +2390,23 @@ footer p {
     min-height: 310px;
   }
 }
+
+.fl-event-card {
+  text-align: left;
+}
+
+.fl-event-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 14px;
+  background: #e9e7e1;
+}
+
+.fl-page-empty {
+  max-width: 560px;
+  margin: 0 auto;
+  color: #666;
+  line-height: 1.7;
+}

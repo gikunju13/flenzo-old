@@ -1,10 +1,11 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import App from "./App.jsx";
-import AdminApp from "./AdminApp.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import "./App.css";
+
+const AdminApp = lazy(() => import("./AdminApp.jsx"));
 
 function Storefront() {
   return <App />;
@@ -12,7 +13,11 @@ function Storefront() {
 
 function Root() {
   if (window.location.pathname.startsWith("/admin")) {
-    return <AdminApp />;
+    return (
+      <Suspense fallback={<div style={{ padding: 24, fontFamily: "sans-serif" }}>Loading admin...</div>}>
+        <AdminApp />
+      </Suspense>
+    );
   }
 
   return (
