@@ -1,7 +1,13 @@
+"use client";
+
 import React from "react";
+import { useRouter } from "next/navigation";
 import Icon from "../components/ui/Icon.jsx";
 
-export default function Home({ navigate }) {
+export default function Home() {
+  const router = useRouter();
+  const navigate = (href) => router.push(href);
+
   return (
     <>
           <section className="home-hero" id="home">

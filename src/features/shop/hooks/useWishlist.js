@@ -2,13 +2,21 @@ import { useEffect, useState } from "react";
 import { readStoredList, writeStoredList, sanitizeWishlist } from "../utils/storedLists.js";
 
 export default function useWishlist() {
-  const [wishlist, setWishlist] = useState(() => sanitizeWishlist(readStoredList("flenzo-wishlist")));
+  const [wishlist, setWishlist] = useState([]);
+  const [wishlistLoaded, setLoaded] = useState(false);
 
-  useEffect(() => { writeStoredList("flenzo-wishlist", wishlist); }, [wishlist]);
+  useEffect(() => {
+    setWishlist(sanitizeWishlist(readStoredList("flenzo-wishlist")));
+    setLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (wishlistLoaded) writeStoredList("flenzo-wishlist", wishlist);
+  }, [wishlistLoaded, wishlist]);
 
   function toggleWishlist(id) {
     setWishlist((items) => items.includes(id) ? items.filter((x) => x !== id) : [...items, id]);
   }
 
-  return { wishlist, setWishlist, toggleWishlist };
+  return { wishlist, wishlistLoaded, setWishlist, toggleWishlist };
 }

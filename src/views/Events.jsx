@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useState } from "react";
 import { supabase, supabaseConfigured } from "../lib/supabase.js";
 import { eventImageUrl } from "../admin/events/eventImages.js";

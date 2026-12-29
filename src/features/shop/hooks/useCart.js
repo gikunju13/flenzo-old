@@ -3,10 +3,18 @@ import { readStoredList, writeStoredList, sanitizeCart } from "../utils/storedLi
 import { addCartItem, changeCartQty, removeCartLine, countCartItems, totalCartPrice } from "../utils/cartOperations.js";
 
 export default function useCart() {
-  const [cart, setCart] = useState(() => sanitizeCart(readStoredList("flenzo-cart")));
+  const [cart, setCart] = useState([]);
+  const [cartLoaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    setCart(sanitizeCart(readStoredList("flenzo-cart")));
+    setLoaded(true);
+  }, []);
   const [cartNotice, setCartNotice] = useState("");
 
-  useEffect(() => { writeStoredList("flenzo-cart", cart); }, [cart]);
+  useEffect(() => {
+    if (cartLoaded) writeStoredList("flenzo-cart", cart);
+  }, [cartLoaded, cart]);
 
   function addItem(product, size = product.sizes[0], color = product.colors[0], quantity = 1) {
     setCart((items) => addCartItem(items, product, size, color, quantity));
@@ -21,7 +29,7 @@ export default function useCart() {
   }
 
   return {
-    cart, setCart, cartNotice, setCartNotice,
+    cart, setCart, cartLoaded, cartNotice, setCartNotice,
     cartCount: countCartItems(cart),
     cartTotal: totalCartPrice(cart),
     addItem, updateQty, removeCartItem,

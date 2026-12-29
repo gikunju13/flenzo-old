@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 
 export default function Footer({ whatsappUrl }) {
   return (
@@ -7,10 +7,10 @@ export default function Footer({ whatsappUrl }) {
       <div className="footer-brand">flen<span>z</span>o <b>culture</b></div>
       <div className="footer-location">DIANI • KENYA'S SOUTH COAST</div>
       <div className="footer-links">
-        <Link to="/shop">Shop</Link>
-        <Link to="/culture">The Culture</Link>
-        <Link to="/culture#community">Community</Link>
-        <Link to="/culture#impact">Impact</Link>
+        <Link href="/shop">Shop</Link>
+        <Link href="/culture">The Culture</Link>
+        <Link href="/culture#community">Community</Link>
+        <Link href="/culture#impact">Impact</Link>
         <a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>
         <a href="/admin">Admin Login</a>
       </div>

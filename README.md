@@ -1,31 +1,17 @@
-# Flenzo Culture Store
+# Flenzo Culture
 
-Front-end only React + Vite streetwear/skate storefront.
+Next.js (App Router) storefront and admin, with Supabase.
 
 ## Run locally
-1. Install Node.js 18.14+.
-2. Open this project folder in a terminal.
-3. Run `npm install`
-4. Run `npm run dev`
-5. Open the local URL Vite gives you.
+1. Install Node.js 20.9 or newer.
+2. Run `npm install`.
+3. Add `.env.local` with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+   (the old `VITE_` names also work).
+4. Run `npm run dev` and open http://localhost:3000.
 
-## Build for Netlify
-Run `npm run build`. Vite creates the production site in `dist/`.
+## Deploy
+Vercel builds it as a Next.js app. Set `NEXT_PUBLIC_SITE_URL` to the real domain for the sitemap and link previews.
 
-### Netlify Git deployment
-Push this project to GitHub, then in Netlify choose Add new project/site and import the repository.
+Database changes are in `supabase/migrations/` and are run by hand in Supabase.
 
-Use:
-- Build command: `npm run build`
-- Publish directory: `dist`
-
-Netlify normally detects Vite automatically.
-
-## What to replace before handing it to the client
-- Replace the sample Unsplash image URLs with the client's own product/lifestyle photos.
-- Change the WhatsApp number in `src/main.jsx` from `254700000000` to the client's real business number.
-- Replace sample prices/product names with the real catalog.
-- Replace the text/logo styling with the actual Flenzo Culture brand identity.
-- Add real checkout/payment/backend only if the client later pays for that scope.
-
-The cart and wishlist currently use browser localStorage. There is no real payment processing or customer database.
+Orders go through WhatsApp. M-Pesa at checkout is a demo only.
