@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Events from "./pages/Events.jsx";
 import Journal from "./pages/Journal.jsx";
@@ -117,7 +117,7 @@ const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 function App() {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   // Loading hooks come first so their effects keep running before the save and reconcile effects.
   const { products, categories, loadState } = usePublicCatalogue();
   const { storyRows, storyState, homeRows } = useSiteContent();
@@ -135,6 +135,19 @@ function App() {
   const [checkoutOpen, setCheckoutOpen] = useState(false);
 
   const newsletter = useNewsletterForm();
+
+  useEffect(() => {
+    if (pathname === "/" && !hash) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if (!hash) return;
+    const id = hash.slice(1);
+    const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    scroll();
+    const timer = window.setTimeout(scroll, 100);
+    return () => window.clearTimeout(timer);
+  }, [pathname, hash]);
 
   const filtered = useMemo(() => {
     return products.filter((product) =>
@@ -172,7 +185,6 @@ function App() {
     setMenuOpen(false);
     if (pathname !== "/shop") {
       navigate("/shop");
-      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     scrollTo("shop");
@@ -181,6 +193,16 @@ function App() {
   function selectCategory(value) {
     setCategory(value);
     scrollToShop();
+  }
+
+  function goToShop() {
+    setCategory("All");
+    setMenuOpen(false);
+    if (pathname !== "/shop") {
+      navigate("/shop");
+      return;
+    }
+    scrollTo("shop");
   }
 
   function openWhatsAppOrder(customerName = "", customerPhone = "") {
@@ -195,7 +217,7 @@ function App() {
       <Header
         cartCount={cartCount}
         onOpenMenu={() => setMenuOpen(true)}
-        onHome={() => { setCategory("All"); scrollTo("home"); }}
+        onHome={() => { setCategory("All"); setMenuOpen(false); navigate("/"); }}
         onToggleSearch={() => setSearchOpen((value) => !value)}
         onOpenCart={() => setCartOpen(true)}
       />
@@ -270,7 +292,7 @@ function App() {
       <MobileNav
         cartCount={cartCount}
         onShop={scrollToShop}
-        onWishlist={() => { setCategory("All"); scrollTo("shop"); }}
+        onWishlist={goToShop}
         onOpenCart={() => setCartOpen(true)}
         onOpenAccount={() => setAccountOpen(true)}
       />
