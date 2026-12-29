@@ -1,24 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { supabase, supabaseConfigured } from "../lib/supabase.js";
 import { eventImageUrl } from "../admin/events/eventImages.js";
-
-const STATUS_LABELS = {
-  planned: "Planned",
-  confirmed: "Confirmed",
-  past: "Past",
-};
-
-function formatEventDate(value) {
-  if (!value) return "Date to be announced";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Date to be announced";
-  return date.toLocaleString("en-KE", {
-    dateStyle: "medium",
-    timeStyle: "short",
-  });
-}
+import { EVENT_STATUS_LABELS, formatEventDate } from "./eventFormat.js";
 
 export default function Events() {
   const [events, setEvents] = useState([]);
@@ -86,21 +72,24 @@ export default function Events() {
           <div className="fl-page-grid">
             {events.map((event) => {
               const image = eventImageUrl(event.image_url);
-              const statusLabel = STATUS_LABELS[event.status] || "Planned";
+              const statusLabel = EVENT_STATUS_LABELS[event.status] || "Planned";
               return (
                 <article key={event.id} className="fl-event-card">
-                  {image && (
-                    <img
-                      className="fl-event-image"
-                      src={image}
-                      alt={event.title || "Event"}
-                      loading="lazy"
-                    />
-                  )}
-                  <p className="eyebrow">{statusLabel}</p>
-                  <h3>{event.title}</h3>
-                  <p>{formatEventDate(event.starts_at)}{event.location ? ` · ${event.location}` : ""}</p>
-                  {event.description && <p>{event.description}</p>}
+                  <Link href={`/events/${event.id}`} className="fl-event-card-link">
+                    {image && (
+                      <img
+                        className="fl-event-image"
+                        src={image}
+                        alt={event.title || "Event"}
+                        loading="lazy"
+                      />
+                    )}
+                    <p className="eyebrow">{statusLabel}</p>
+                    <h3>{event.title}</h3>
+                    <p>{formatEventDate(event.starts_at)}{event.location ? ` · ${event.location}` : ""}</p>
+                    {event.description && <p className="fl-event-excerpt">{event.description}</p>}
+                    <span className="fl-event-more">VIEW DETAILS &rarr;</span>
+                  </Link>
                 </article>
               );
             })}

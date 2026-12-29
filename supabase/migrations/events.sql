@@ -13,6 +13,12 @@ create table if not exists public.events (
 
 alter table public.events enable row level security;
 
+drop policy if exists "Public can read published events" on public.events;
+drop policy if exists "Owners can read events" on public.events;
+drop policy if exists "Owners can insert events" on public.events;
+drop policy if exists "Owners can update events" on public.events;
+drop policy if exists "Owners can delete events" on public.events;
+
 create policy "Public can read published events"
   on public.events
   for select
