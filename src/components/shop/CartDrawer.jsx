@@ -14,7 +14,7 @@ export default function CartDrawer({ cart, total, notice, onClose, onQty, onRemo
             <div className="cart-items">
               {cart.map((item, index) => (
                 <div className="cart-item" key={`${item.id}-${item.size}-${item.color}-${index}`}>
-                  <SafeImage src={item.image} alt={item.name} />
+                  <SafeImage src={item.image} alt={item.name} width={160} height={200} sizes="80px" />
                   <div className="cart-meta">
                     <h4>{item.name}</h4>
                     <small>{item.color} / {item.size}</small>

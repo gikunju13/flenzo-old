@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useMemo, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { track } from "@vercel/analytics";
 import AnnouncementBar from "../../components/layout/AnnouncementBar.jsx";
 import Header from "../../components/layout/Header.jsx";
 import SearchBar from "../../components/layout/SearchBar.jsx";
@@ -61,7 +62,21 @@ export default function StoreShell({ children }) {
 
   function addToCart(product, size, color, quantity) {
     addItem(product, size, color, quantity);
+    track("add_to_cart", {
+      product: product.name,
+      category: product.category,
+      price: product.price,
+      quantity,
+      size,
+      color,
+      source: "product_modal",
+    });
     setSelected(null);
+    setCartOpen(true);
+  }
+
+  function addToCartDirect(product, size, color, quantity) {
+    addItem(product, size, color, quantity);
     setCartOpen(true);
   }
 
@@ -95,13 +110,18 @@ export default function StoreShell({ children }) {
   }
 
   function openWhatsAppOrder(customerName = "", customerPhone = "") {
+    track("begin_checkout_whatsapp", {
+      items: cart.reduce((sum, item) => sum + (item.qty || 0), 0),
+      value: cartTotal,
+      currency: "KES",
+    });
     const message = encodeURIComponent(buildWhatsAppMessage(cart, cartTotal, customerName, customerPhone));
     window.open(`${WHATSAPP_URL}?text=${message}`, "_blank", "noopener,noreferrer");
   }
 
   const store = {
     scrollToShop, scrollTo, loadState, products, categories, category, selectCategory,
-    shopNotice, filtered, wishlist, setSelected, toggleWishlist,
+    shopNotice, filtered, wishlist, setSelected, toggleWishlist, addToCartDirect,
   };
 
   return (

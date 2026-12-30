@@ -1,7 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 :root {
-  font-family: 'DM Sans', Arial, sans-serif;
+  font-family: var(--font-dm-sans), 'DM Sans', Arial, sans-serif;
   color: #151515;
   background: #fff;
   font-synthesis: none
@@ -64,7 +62,7 @@ a {
 .brand {
   border: 0;
   background: none;
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: 34px;
   font-weight: 700;
   letter-spacing: -2px;
@@ -143,7 +141,7 @@ a {
 /* .hero{height:min(72vh,620px);min-height:480px;position:relative;overflow:hidden;background:#e8e2d8}
 .hero-image{position:absolute;inset:0;background-size:cover;background-position:center 35%; position:absolute;left:8%;top:50%;transform:translateY(-50%);color:#fff;max-width:560px}
 .hero-copy p,.eyebrow{font-size:11px;letter-spacing:3px;font-weight:700;margin:0 0 15px}
-.hero-copy h1{font-family:'Space Grotesk';font-size:clamp(48px,8vw,96px);line-height:.86;letter-spacing:-5px;margin:0 0 28px}
+.hero-copy h1{font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;font-size:clamp(48px,8vw,96px);line-height:.86;letter-spacing:-5px;margin:0 0 28px}
 .hero-copy em{font-style:normal;-webkit-text-stroke:1px #fff;color:transparent} */
 
 
@@ -165,6 +163,8 @@ a {
   background-repeat: no-repeat;
   object-fit: cover;
 }
+.hero-image img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}
+.hero-image-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.08) 85%);z-index:1}
 
 .hero-copy {
   position: absolute;
@@ -185,7 +185,7 @@ a {
 }
 
 .hero-copy h1 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: clamp(48px, 8vw, 96px);
   line-height: .86;
   letter-spacing: -5px;
@@ -277,7 +277,7 @@ a {
 }
 
 .section-heading h2 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: 28px;
   margin: 0;
   letter-spacing: -1px
@@ -357,7 +357,7 @@ a {
 }
 
 .product-info h3 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: 16px;
   margin: 8px 0;
   cursor: pointer
@@ -401,7 +401,7 @@ a {
 
 .culture-intro h2,
 .community-intro h2 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: clamp(42px, 6vw, 76px);
   line-height: .88;
   letter-spacing: -4px;
@@ -477,7 +477,7 @@ a {
 }
 
 .culture-card-copy h3 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: 27px;
   line-height: .95;
   margin: 0 0 15px;
@@ -519,7 +519,7 @@ a {
 
 .culture-values p {
   margin: 0;
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: 15px;
   line-height: 1.25;
   letter-spacing: -.3px;
@@ -539,7 +539,7 @@ a {
 }
 
 .culture-cta strong {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: 12px;
   letter-spacing: 1px;
 }
@@ -581,7 +581,7 @@ a {
 
 .culture-values p {
   margin: 0;
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: 15px;
   line-height: 1.25;
   letter-spacing: -.3px;
@@ -602,7 +602,7 @@ a {
 }
 
 .culture-cta strong {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: 12px;
   letter-spacing: 1px;
 }
@@ -658,7 +658,7 @@ a {
 }
 
 .community-copy h3 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: 27px;
   line-height: .92;
   letter-spacing: -1px;
@@ -721,7 +721,7 @@ a {
 }
 
 .impact-copy h2 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: clamp(55px, 8vw, 105px);
   line-height: .82;
   letter-spacing: -6px;
@@ -816,7 +816,7 @@ a {
 .impact-copy h2 {
   margin: 0 0 30px;
 
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: clamp(46px, 6vw, 82px);
   line-height: 0.92;
   letter-spacing: -0.045em;
@@ -912,7 +912,7 @@ a {
 }
 
 .newsletter h2 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: clamp(32px, 5vw, 60px);
   letter-spacing: -3px;
   margin: 0 0 28px
@@ -987,7 +987,7 @@ footer {
 }
 
 .footer-brand {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: 42px;
   font-weight: 700;
   letter-spacing: -2px
@@ -1092,7 +1092,7 @@ footer p {
   text-align: left;
   padding: 17px 0;
   border-bottom: 1px solid #eee;
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: 20px
 }
 
@@ -1104,7 +1104,7 @@ footer p {
 }
 
 .menu-skate h3 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: 27px;
   margin: 8px 0
 }
@@ -1193,7 +1193,7 @@ footer p {
 }
 
 .modal-details h2 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: 34px;
   line-height: 1;
   margin: 0 0 10px
@@ -1318,7 +1318,7 @@ footer p {
 
 .cart-meta h4 {
   margin: 0 0 6px;
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: 14px
 }
 
@@ -1393,7 +1393,7 @@ footer p {
 }
 
 .checkout-head h2 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: 36px;
   line-height: .9;
   letter-spacing: -2px;
@@ -1990,7 +1990,7 @@ footer p {
 
 .fl-page-hero h1,
 .fl-page-cta h2 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: clamp(54px, 10vw, 112px);
   line-height: .88;
   letter-spacing: -5px;
@@ -2010,7 +2010,7 @@ footer p {
 
 .fl-page-section h2 {
   max-width: 700px;
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: clamp(35px, 6vw, 65px);
   line-height: .95;
   letter-spacing: -2px;
@@ -2036,7 +2036,7 @@ footer p {
 }
 
 .fl-page-grid article h3 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: 20px;
   margin: 35px 0 12px;
 }
@@ -2121,7 +2121,7 @@ footer p {
 }
 
 .home-hero h1 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: clamp(58px, 10vw, 124px);
   line-height: .86;
   letter-spacing: -6px;
@@ -2165,7 +2165,7 @@ footer p {
 
 .home-hero-stamp {
   color: rgba(255,255,255,.09);
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-weight: 800;
   font-size: clamp(34px, 5vw, 66px);
   line-height: .95;
@@ -2191,7 +2191,7 @@ footer p {
 }
 
 .home-pathways-heading h2 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: clamp(44px, 7vw, 78px);
   line-height: .9;
   letter-spacing: -4px;
@@ -2243,7 +2243,7 @@ footer p {
 }
 
 .home-pathways-grid strong {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: clamp(19px, 2.2vw, 27px);
   line-height: 1;
 }
@@ -2255,7 +2255,7 @@ footer p {
 }
 
 .shop-hero .hero-copy h1 {
-  font-family: 'Space Grotesk';
+  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   font-size: clamp(54px, 9vw, 108px);
   line-height: .9;
   letter-spacing: -5px;
@@ -2572,3 +2572,15 @@ footer p {
   color: #666;
   line-height: 1.7;
 }
+
+/* Product page (shareable) */
+.product-page-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start;margin-top:24px}
+.product-page-gallery .product-page-image{position:relative;aspect-ratio:4/5;background:#f4f4f2;overflow:hidden}
+.product-page-title{font-family:var(--font-space-grotesk),'Space Grotesk',sans-serif;font-size:clamp(34px,5vw,62px);line-height:.95;letter-spacing:-2px;margin:10px 0 18px}
+.product-page-copy{color:#555;line-height:1.8;max-width:520px;margin:0 0 20px}
+.product-page-whatsapp{margin-top:12px;width:100%;padding:16px 18px;border:1px solid #111;background:#fff;color:#111;font-size:12px;font-weight:700;letter-spacing:1.4px;display:flex;align-items:center;justify-content:center;gap:10px}
+.product-page-whatsapp:hover{background:#f7f7f5}
+.product-page-trust{display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:24px;padding-top:20px;border-top:1px solid #eee;color:#555;font-size:13px}
+.product-link{display:block;color:inherit;text-decoration:none}
+.product-link:focus-visible{outline:2px solid #f0bd00;outline-offset:3px}
+@media (max-width: 900px){.product-page-grid{grid-template-columns:1fr;gap:24px}}

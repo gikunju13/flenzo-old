@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { supabase, supabaseConfigured } from "../lib/supabase.js";
 import { eventImageUrl } from "../admin/events/eventImages.js";
@@ -77,12 +78,15 @@ export default function Events() {
                 <article key={event.id} className="fl-event-card">
                   <Link href={`/events/${event.id}`} className="fl-event-card-link">
                     {image && (
-                      <img
-                        className="fl-event-image"
-                        src={image}
-                        alt={event.title || "Event"}
-                        loading="lazy"
-                      />
+                      <div className="fl-event-image-wrap">
+                        <Image
+                          className="fl-event-image"
+                          src={image}
+                          alt={event.title || "Event"}
+                          fill
+                          sizes="(max-width: 900px) 100vw, 33vw"
+                        />
+                      </div>
                     )}
                     <p className="eyebrow">{statusLabel}</p>
                     <h3>{event.title}</h3>
@@ -101,7 +105,7 @@ export default function Events() {
         <p className="eyebrow">BE PART OF IT</p>
         <h2>THE CULTURE IS<br />BETTER TOGETHER.</h2>
         <p>Follow Flenzo for community activities and event announcements.</p>
-        <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">
+        <a href="https://www.instagram.com/flenzoculture" target="_blank" rel="noreferrer">
           FOLLOW THE CULTURE
         </a>
       </section>

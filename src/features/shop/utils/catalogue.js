@@ -1,5 +1,5 @@
 import { resolveImageSrc } from "../../../lib/productImages.js";
-import { IMAGE_PLACEHOLDER } from "../../../components/ui/SafeImage.jsx";
+import { IMAGE_PLACEHOLDER } from "../../../components/ui/imagePlaceholder.js";
 
 export function mapPublicCatalogue(productRows, categoryRows) {
   const categoryNames = new Map(

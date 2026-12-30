@@ -29,7 +29,7 @@ export default function CommunitySection({ content, stories, storiesEmpty, onScr
           {stories.map((story, index) => (
             <article className={`community-card community-card-${index + 1}`} key={story.id}>
               <div className={`community-image ${story.id}`}>
-                <SafeImage src={story.image} alt={story.title} />
+                <SafeImage src={story.image} alt={story.title} width={1200} height={800} sizes="(max-width: 900px) 100vw, 33vw" />
               </div>
               <div className="community-copy">
                 <p className="eyebrow">{story.label}</p>

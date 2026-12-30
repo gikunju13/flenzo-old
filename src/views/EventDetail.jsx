@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { supabase, supabaseConfigured } from "../lib/supabase.js";
 import { eventImageUrl } from "../admin/events/eventImages.js";
@@ -102,11 +103,16 @@ export default function EventDetail({ id }) {
         <div className="fl-event-detail-layout">
           <div className="fl-event-detail-main">
             {image && (
-              <img
-                className="fl-event-detail-image"
-                src={image}
-                alt={event.title || "Event"}
-              />
+              <div className="fl-event-detail-image-wrap">
+                <Image
+                  className="fl-event-detail-image"
+                  src={image}
+                  alt={event.title || "Event"}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 66vw"
+                  priority
+                />
+              </div>
             )}
             {event.description ? (
               <div className="fl-event-detail-description">{event.description}</div>

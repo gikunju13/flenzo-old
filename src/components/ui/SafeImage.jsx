@@ -1,13 +1,48 @@
-import React, { useState } from "react";
+"use client";
 
-export const IMAGE_PLACEHOLDER = `data:image/svg+xml;utf8,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#f4f4f2"/><text x="200" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" letter-spacing="3" fill="#9a9a94">IMAGE UNAVAILABLE</text></svg>'
-)}`;
+import React, { useState } from "react";
+import Image from "next/image";
+import { IMAGE_PLACEHOLDER } from "./imagePlaceholder.js";
+
+export { IMAGE_PLACEHOLDER };
 
 // Shows a neutral placeholder instead of a broken-image icon when a photo is
 // missing or fails to load. Keeps the same size, so the layout never shifts.
-export default function SafeImage({ src, alt, ...rest }) {
+export default function SafeImage({ src, alt, fill, sizes, priority = false, ...rest }) {
   const [failedSrc, setFailedSrc] = useState(null);
   const failed = !src || failedSrc === src;
-  return <img {...rest} src={failed ? IMAGE_PLACEHOLDER : src} alt={alt} onError={() => setFailedSrc(src)} />;
+  const resolved = failed ? IMAGE_PLACEHOLDER : src;
+
+  if (fill) {
+    return (
+      <Image
+        {...rest}
+        src={resolved}
+        alt={alt}
+        fill
+        sizes={sizes || "100vw"}
+        priority={priority}
+        onError={() => setFailedSrc(src)}
+      />
+    );
+  }
+
+  // Use next/image for local/static paths; fall back to <img> for unknown URLs.
+  const isLocal = typeof resolved === "string" && (resolved.startsWith("/") || resolved.startsWith("data:"));
+  if (isLocal && !resolved.startsWith("data:")) {
+    return (
+      <Image
+        {...rest}
+        src={resolved}
+        alt={alt}
+        width={rest.width || 800}
+        height={rest.height || 1000}
+        sizes={sizes || "(max-width: 768px) 100vw, 33vw"}
+        priority={priority}
+        onError={() => setFailedSrc(src)}
+      />
+    );
+  }
+
+  return <img {...rest} src={resolved} alt={alt} loading={priority ? "eager" : "lazy"} decoding="async" onError={() => setFailedSrc(src)} />;
 }

@@ -24,7 +24,7 @@ export default function ProductModal({ product, onClose, onAdd }) {
 
         <div className="modal-gallery">
           <div className="modal-image">
-            <SafeImage src={currentImage.src} alt={`${product.name} ${currentImage.label}`} />
+            <SafeImage src={currentImage.src} alt={`${product.name} ${currentImage.label}`} fill sizes="(max-width: 900px) 100vw, 55vw" priority />
           </div>
           {product.images.length > 1 && (
             <div className="image-thumbnails" aria-label="Product photos">
@@ -35,7 +35,7 @@ export default function ProductModal({ product, onClose, onAdd }) {
                   onClick={() => setActiveImage(index)}
                   aria-label={`View ${image.label} photo`}
                 >
-                  <SafeImage src={image.src} alt="" />
+                  <SafeImage src={image.src} alt="" width={120} height={150} sizes="64px" />
                   <span>{image.label}</span>
                 </button>
               ))}

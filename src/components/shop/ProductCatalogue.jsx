@@ -1,6 +1,8 @@
 import React from "react";
+import Link from "next/link";
 import Icon from "../ui/Icon.jsx";
 import SafeImage from "../ui/SafeImage.jsx";
+import { productSlug } from "../../features/shop/utils/slug.js";
 
 export default function ProductCatalogue({
   loadState,
@@ -37,30 +39,31 @@ export default function ProductCatalogue({
           )}
 
           <div className="product-grid">
-            {filtered.map((product) => (
+            {filtered.map((product) => {
+              const slug = productSlug(product);
+              return (
               <article className="product-card" key={product.id}>
-                <div
-                  className={`product-image-wrap product-${product.id}`}
-                  onClick={() => setSelected(product)}
-                >
-                  <SafeImage src={product.images[0].src} alt={`${product.name} ${product.images[0].label}`} />
-                  {product.tag && <span className="sale">{product.tag}</span>}
-                  <button
-                    className={`wish ${wishlist.includes(product.id) ? "liked" : ""}`}
-                    onClick={(event) => { event.stopPropagation(); toggleWishlist(product.id); }}
-                    aria-label="Toggle wishlist"
-                  >
-                    <Icon name="heart" size={21} />
-                  </button>
-                </div>
+                <Link href={`/shop/${slug}`} className="product-link" aria-label={`View ${product.name}`}>
+                  <div className={`product-image-wrap product-${product.id}`}>
+                    <SafeImage src={product.images[0].src} alt={`${product.name} ${product.images[0].label || ""}`} width={800} height={1000} sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 25vw" />
+                    {product.tag && <span className="sale">{product.tag}</span>}
+                    <button
+                      className={`wish ${wishlist.includes(product.id) ? "liked" : ""}`}
+                      onClick={(event) => { event.preventDefault(); event.stopPropagation(); toggleWishlist(product.id); }}
+                      aria-label="Toggle wishlist"
+                    >
+                      <Icon name="heart" size={21} />
+                    </button>
+                  </div>
+                </Link>
                 <div className="product-info">
                   <div className="brand-line"><span>Flenzo Culture</span>{product.rating != null && <span className="rating">{product.rating} <b>★</b></span>}</div>
-                  <h3 onClick={() => setSelected(product)}>{product.name}</h3>
+                  <h3><Link href={`/shop/${slug}`} className="product-link">{product.name}</Link></h3>
                   <div className="price">{product.oldPrice != null && <del>KSH {product.oldPrice.toLocaleString()}</del>}<strong>KSH {product.price.toLocaleString()}</strong></div>
-                  <button className="select-btn" onClick={() => setSelected(product)}>SELECT OPTIONS <Icon name="arrow" size={15} /></button>
+                  <button className="select-btn" onClick={() => setSelected(product)}>QUICK ADD <Icon name="arrow" size={15} /></button>
                 </div>
               </article>
-            ))}
+            );})}
           </div>
         </section>
 

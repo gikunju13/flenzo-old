@@ -50,7 +50,7 @@ export default function CultureSection({ content, stories, storiesEmpty, onScrol
             {stories.map((story, index) => (
               <article className={`culture-card culture-card-${index + 1}`} key={story.id}>
                 <div className={`culture-image ${story.id}`}>
-                  <SafeImage src={story.image} alt={story.title} />
+                  <SafeImage src={story.image} alt={story.title} width={1200} height={1500} sizes="(max-width: 900px) 100vw, 50vw" />
                 </div>
                 <div className="culture-card-copy">
                   <p className="eyebrow">{story.label}</p>
