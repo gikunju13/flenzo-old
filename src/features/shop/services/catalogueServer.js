@@ -14,20 +14,43 @@ function getServerClient() {
   }
 }
 
-export async function getPublicProducts() {
+function hasValidIdentity(item) {
+  if (!item || typeof item !== "object") return false;
+  const id = String(item.id ?? "").trim().toLowerCase();
+  return Boolean(id && id !== "undefined" && id !== "null" && String(item.name ?? "").trim());
+}
+
+function safeFallbackProducts() {
+  return fallbackProducts.filter(hasValidIdentity);
+}
+
+// allowFallback: false is used by the sitemap so an upstream failure never
+// publishes non-existent fallback product URLs as canonical sitemap entries.
+export async function getPublicProducts({ allowFallback = true } = {}) {
   const supabase = getServerClient();
-  if (!supabase) return fallbackProducts;
+  if (!supabase) return allowFallback ? safeFallbackProducts() : [];
+
   const [productResult, categoryResult] = await Promise.all([
     supabase.from("products").select("*").eq("active", true).order("created_at", { ascending: false }),
     supabase.from("categories").select("id, name").eq("active", true),
   ]);
-  if (productResult.error || !Array.isArray(productResult.data) || productResult.data.length === 0) {
-    return fallbackProducts;
+
+  if (productResult.error) {
+    console.error("Could not load public products:", productResult.error);
+    return allowFallback ? safeFallbackProducts() : [];
   }
-  return mapPublicCatalogue(productResult.data, categoryResult.data || []).products;
+
+  const rows = (Array.isArray(productResult.data) ? productResult.data : [])
+    .filter((row) => row && row.active !== false && hasValidIdentity(row));
+
+  if (rows.length === 0) return allowFallback ? safeFallbackProducts() : [];
+
+  const { products } = mapPublicCatalogue(rows, categoryResult.data || []);
+  return products.filter((product) => hasValidIdentity(product) && productSlug(product));
 }
 
 export async function getPublicProductBySlug(slug) {
+  if (!slug || typeof slug !== "string") return null;
   const products = await getPublicProducts();
   return products.find((p) => productSlug(p) === slug) || null;
 }
